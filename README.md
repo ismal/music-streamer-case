@@ -17,7 +17,7 @@ A 3D-printed case and wiring plan for a small music streamer that runs [squeezel
 
 ## Print files
 
-Closed case: **133.7 × 80 × 43.6 mm**
+Closed case: **153.7 × 80 × 43.6 mm**
 
 | File | What it is | How to print |
 |---|---|---|

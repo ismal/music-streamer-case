@@ -1,12 +1,12 @@
 """Music streamer case: platform + front panel + hood (all mm). x = left>right seen from the front, y = front>back, z = up."""
 from case_fit_tests import *          # board numbers and the mesh kit
 
-# Display mounted ROTATED 180 degrees: pins on the left, so the encoder board can tuck behind its right edge.
+# Display mounted ROTATED 180 degrees: pins on the left, away from the encoder board, which sits fully beside the display.
 D_VA = (D_W-D_VA[0]-D_VA[2], D_H-D_VA[1]-D_VA[3], D_VA[2], D_VA[3])
 D_HOLES_X, D_HOLES_Y = tuple(D_W-x for x in D_HOLES_X[::-1]), tuple(D_H-y for y in D_HOLES_Y[::-1])
 
 ENC_PCB_W, ENC_PCB_H, ENC_BODY = 24.2, 27.0, 9.0     # encoder board and depth from board to panel (measured by user)
-ENC_LEFT, ENC_HOLE = 7.0, 7.1                        # knob centre to display PCB edge (metal body measured 12 x 12.8, so at most +-6.4); hole for 6.7 mm thread
+ENC_LEFT, ENC_HOLE = 17.0, 7.1                       # knob centre to display PCB edge; hole for 6.7 mm thread
 HWALL, HTOP, GAP, DEPTH = 2.4, 2.4, 0.3, 80.0        # hood walls and top, hood-platform gap, depth
 UP_W, UP_D, GROOVE_Y, GROOVE_T, GROOVE_D = 3.2, 7.5, 1.5, 2.8, 1.7      # grooved uprights that hold the front panel
 DX = HWALL+GAP+UP_W+.5                               # display PCB left edge
@@ -140,7 +140,7 @@ if __name__ == "__main__":
     others = {**PARTS, **{n: b for n, b in {**PLATFORM, **HOOD}.items() if n not in SNAPS and n not in ("floor", "S3h rail L", "S3h rail R")}}
     print("snap arms bent open hit:", [(n, m) for n, b in bent.items() for m, q in others.items() if clash(b, q)] or "nothing")
     Lf = ARM_BACK-(F0+F1)/2; print("snap: opens", round(OPEN, 2), "mm, free length", round(Lf, 1), "| bending strain", round(150*ARM_T*OPEN/Lf**2, 2), "% | push per arm (PLA) about", round(3*2500*ARM_H*ARM_T**3/12*OPEN/Lf**3, 1), "N")
-    print("encoder board room from shaft: left", "behind display", "right", round(W-HWALL-ex, 2), "up", round(ZTOP-ez, 2), "down", round(ez-FL, 2), "| knob centre to window", round(ex-WIN_R, 3), "to inside of hood wall", round(PX1-ex, 3), "to outside edge", round(W-ex, 3), "| closed size", round(W, 2), DEPTH, round(ZTOP+HTOP, 2))
+    print("encoder board room from shaft: left", round(ex-(dx+D_W), 2), "right", round(W-HWALL-ex, 2), "up", round(ZTOP-ez, 2), "down", round(ez-FL, 2), "| knob centre to window", round(ex-WIN_R, 3), "to inside of hood wall", round(PX1-ex, 3), "to outside edge", round(W-ex, 3), "| closed size", round(W, 2), DEPTH, round(ZTOP+HTOP, 2))
     wb = FL+P_H-DISP_TOP-vt-vh-w; print("window: above", round(ZTOP+HTOP-(wb+vh+2*w), 2), "below", round(wb, 2))
     print("hood screw M3x10: thread in post", round(10-(FL-HEAD_H+PAD), 2), "of 12 | GLA M3x6: in post", round(6-S, 2), "of", STANDOFF, "| display M2.5x5: in panel", 5-1.0, "to", 5-1.6, "of", PANEL_T+D_FRAME_THICK+.2-1)
     print("knob centre from front panel left/top", round(ENC_X, 2), round(ENC_TOP, 2))
