@@ -1,0 +1,81 @@
+# Music streamer case
+
+A 3D-printed case and wiring plan for a small music streamer that runs [squeezelite-esp32](https://github.com/sle118/squeezelite-esp32), with a screen and knob on the front and optical, coax and USB ports on the back.
+
+![Case preview](images/case_preview.png)
+
+> **Status:** designed and checked on the computer, not printed or wired yet. Print the small test piece first.
+
+## Parts
+
+| Part | Details |
+|---|---|
+| ESP32 board | YD-ESP32-23 (ESP32-S3 N16R8), 64 × 28 mm, mounted upside down so the pins point up |
+| Audio board | GLA "I2S to COAX/OPT" with WM8805 chip, 50 × 50 mm |
+| Screen | 3.12" OLED, SSD1322, 256 × 64, 16 pins, 100.5 × 33.5 mm board |
+| Knob | EC11 rotary encoder module, 24.2 × 27 mm board, 6.7 mm thread |
+
+## Print files
+
+Closed case: **133.7 × 80 × 43.6 mm**
+
+| File | What it is | How to print |
+|---|---|---|
+| [`case_platform.stl`](stl/case_platform.stl) | Bottom and back panel; holds all the boards | Flat, as it opens. PETG is best, because the ESP32 clips bend |
+| [`case_front_panel.stl`](stl/case_front_panel.stl) | Front panel for the screen and knob | Face down |
+| [`case_hood.stl`](stl/case_hood.stl) | Top and both sides in one piece | Top on the bed, as it opens |
+| [`test_ports_and_clips.stl`](stl/test_ports_and_clips.stl) | Small test print of the ESP32 clips and port openings | Flat, as it opens |
+
+The USB opening in the back panel has a 27 mm bridge. If you add supports there, keep them away from the ESP32 clips.
+
+## Screws
+
+| Where | Screw | Number |
+|---|---|---|
+| Screen to front panel | M2.5 × 5 mm, pan head (not longer) | 4 |
+| GLA board to its posts | M3 × 6 mm, pan head | 3 |
+| Hood, from below | M3 × 10 mm, button head | 4 |
+| Optical connector to back panel | 3 × 8 mm self-tapping | 1 |
+
+They all go straight into the plastic. The ESP32 clicks in, and the encoder uses its own nut.
+
+## Assembly
+
+1. **Front panel:** screw on the screen **upside down**, with its pins on the left seen from the front. Then add the encoder, with its pins at the top.
+2. **GLA board:** put its connectors through the back panel, then fix it to the posts and to the back panel.
+3. **ESP32:** photograph the pin labels first. With the pins up, slide the USB end into its opening and press the other end down until it clicks.
+4. **Wiring:** slide the front panel into its grooves and connect the wires.
+5. **Hood:** lower it straight down and screw it on from below.
+
+## Wiring
+
+**[Wiring sheet (PDF, one A4 page)](wiring/wiring_sheet.pdf)**
+
+![Wiring sheet](wiring/wiring_sheet.png)
+
+Settings for squeezelite-esp32 (NVS editor on its web page):
+
+```
+dac_config      model=I2S,bck=42,ws=2,do=41,mck=1
+spi_config      data=11,clk=12,dc=9
+display_config  SPI,width=256,height=64,cs=10,reset=13,HFlip,VFlip,driver=SSD1322
+rotary_config   A=4,B=5,SW=6,volume,longpress
+```
+
+- Use a **32-bit build**. The GLA board may expect 24-bit sound, and a 16-bit build is then too short for it.
+- The start-up command must contain `-o I2S`.
+- The 5V pin of the ESP32 board gives USB power only if its two IN-OUT pads are joined with solder. Measure first.
+- Compare the labels printed on your own boards with the sheet before you connect anything.
+
+## Change the design
+
+The case is made by Python scripts in [`source`](source). They need Python 3 with `numpy` and `matplotlib`. Run them inside that folder:
+
+| Script | Makes |
+|---|---|
+| `streamer_case.py` | The three case files, and checks that nothing collides. The sizes are at the top |
+| `test_piece.py` | The test print, and compares it with the platform |
+| `render_preview.py` | The preview picture |
+| `wiring_sheet.py` | The wiring sheet |
+| `gla_check_sheet.py` | The [measurement sheet](docs/gla_check_sheet.pdf) for the GLA board |
+| `case_fit_tests.py` | Board sizes and the code that writes STL files, used by the other scripts |
