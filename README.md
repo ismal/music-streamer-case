@@ -79,3 +79,7 @@ The case is made by Python scripts in [`source`](source). They need Python 3 wit
 | `wiring_sheet.py` | The wiring sheet |
 | `gla_check_sheet.py` | The [measurement sheet](docs/gla_check_sheet.pdf) for the GLA board |
 | `case_fit_tests.py` | Board sizes and the code that writes STL files, used by the other scripts |
+
+## Licence
+
+[MIT](LICENSE): you may use, change, share and sell this design, as long as you keep the copyright notice.
