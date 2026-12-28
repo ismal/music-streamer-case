@@ -4,7 +4,7 @@ A 3D-printed case and wiring plan for a small music streamer that runs [squeezel
 
 ![Case preview](images/case_preview.png)
 
-> **Status:** first test prints are being made. The wiring and the glue-in support have not been tested yet. Print the small test piece first.
+> **Status:** first test prints are being made. The wiring, the glue-in support and the knob have not been tested yet. Print the small test piece first.
 
 ## Parts
 
@@ -25,6 +25,7 @@ Closed case: **153.7 × 80 × 43.6 mm**
 | [`case_front_panel.stl`](stl/case_front_panel.stl) | Front panel for the screen and knob | Face down |
 | [`case_hood.stl`](stl/case_hood.stl) | Top and both sides in one piece | Top on the bed, as it opens |
 | [`front_support.stl`](stl/front_support.stl) | Glue-in support behind the front panel, so it does not bend when you press the knob | Standing up, as it opens |
+| `knob_….stl` | Knob for the encoder, in four versions: [choose yours](#knob) | Top face on the bed, as it opens |
 | [`test_ports_and_clips.stl`](stl/test_ports_and_clips.stl) | Small test print of the ESP32 clips and port openings | Flat, as it opens |
 
 The USB opening in the back panel has a 27 mm bridge. If you add supports there, keep them away from the ESP32 clips.
@@ -61,6 +62,21 @@ Two columns stand right behind the front panel, one on each side of the encoder.
 
 Glue only the foot, not the panel, so that you can still take the panel out.
 
+## Knob
+
+22 mm wide, as high as the screen window, with a recess that hides the nut.
+
+![Knob](images/knob.png)
+
+With the encoder mounted, measure from the front of the panel to the tip of the shaft. All versions are for a 6 mm thick shaft:
+
+| Shaft | About 17.5 mm sticks out | About 12.5 mm sticks out |
+|---|---|---|
+| D-shape (one flat side) | [`knob_D_long.stl`](stl/knob_D_long.stl) | [`knob_D_short.stl`](stl/knob_D_short.stl) |
+| Round with fine teeth | [`knob_toothed_long.stl`](stl/knob_toothed_long.stl) | [`knob_toothed_short.stl`](stl/knob_toothed_short.stl) |
+
+Push it on until the shaft reaches the end of the hole. That leaves 1.5 mm between the knob and the panel for pressing. For another length or a tighter fit, change the numbers at the top of `source/knob.py`.
+
 ## Wiring
 
 **[Wiring sheet (PDF, one A4 page)](wiring/wiring_sheet.pdf)**
@@ -90,6 +106,7 @@ The case is made by Python scripts in [`source`](source). They need Python 3 wit
 | `streamer_case.py` | The three case files, and checks that nothing collides. The sizes are at the top |
 | `test_piece.py` | The test print, and compares it with the platform |
 | `front_support.py` | The glue-in support, and checks that it fits |
+| `knob.py` | The four knobs |
 | `render_preview.py` | The preview picture |
 | `wiring_sheet.py` | The wiring sheet |
 | `gla_check_sheet.py` | The [measurement sheet](docs/gla_check_sheet.pdf) for the GLA board |
