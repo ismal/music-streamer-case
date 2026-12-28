@@ -4,7 +4,7 @@ A 3D-printed case and wiring plan for a small music streamer that runs [squeezel
 
 ![Case preview](images/case_preview.png)
 
-> **Status:** designed and checked on the computer, not printed or wired yet. Print the small test piece first.
+> **Status:** first test prints are being made. The wiring and the glue-in support have not been tested yet. Print the small test piece first.
 
 ## Parts
 
@@ -24,6 +24,7 @@ Closed case: **153.7 × 80 × 43.6 mm**
 | [`case_platform.stl`](stl/case_platform.stl) | Bottom and back panel; holds all the boards | Flat, as it opens. PETG is best, because the ESP32 clips bend |
 | [`case_front_panel.stl`](stl/case_front_panel.stl) | Front panel for the screen and knob | Face down |
 | [`case_hood.stl`](stl/case_hood.stl) | Top and both sides in one piece | Top on the bed, as it opens |
+| [`front_support.stl`](stl/front_support.stl) | Glue-in support behind the front panel, so it does not bend when you press the knob | Standing up, as it opens |
 | [`test_ports_and_clips.stl`](stl/test_ports_and_clips.stl) | Small test print of the ESP32 clips and port openings | Flat, as it opens |
 
 The USB opening in the back panel has a 27 mm bridge. If you add supports there, keep them away from the ESP32 clips.
@@ -46,6 +47,19 @@ They all go straight into the plastic. The ESP32 clicks in, and the encoder uses
 3. **ESP32:** photograph the pin labels first. With the pins up, slide the USB end into its opening and press the other end down until it clicks.
 4. **Wiring:** slide the front panel into its grooves and connect the wires.
 5. **Hood:** lower it straight down and screw it on from below.
+
+### Glue in the front support
+
+Two columns stand right behind the front panel, one on each side of the encoder.
+
+![Front support](images/front_support.png)
+
+1. Take the front panel out. Put the support on the bottom plate with its columns at the front, and the right end of its foot against the right column of the plate.
+2. Slide the panel back in with the screen and encoder on it. The metal box of the encoder drops between the two columns. Push the support forward until both columns touch the panel, and mark its place.
+3. Take the panel out, roughen both surfaces and glue the foot to the bottom plate with superglue or epoxy.
+4. Put the panel back before the glue is dry and check that both columns touch it.
+
+Glue only the foot, not the panel, so that you can still take the panel out.
 
 ## Wiring
 
@@ -75,6 +89,7 @@ The case is made by Python scripts in [`source`](source). They need Python 3 wit
 |---|---|
 | `streamer_case.py` | The three case files, and checks that nothing collides. The sizes are at the top |
 | `test_piece.py` | The test print, and compares it with the platform |
+| `front_support.py` | The glue-in support, and checks that it fits |
 | `render_preview.py` | The preview picture |
 | `wiring_sheet.py` | The wiring sheet |
 | `gla_check_sheet.py` | The [measurement sheet](docs/gla_check_sheet.pdf) for the GLA board |
