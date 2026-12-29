@@ -2,9 +2,17 @@
 
 A 3D-printed case and wiring plan for a small music streamer that runs [squeezelite-esp32](https://github.com/sle118/squeezelite-esp32), with a screen and knob on the front and optical, coax and USB ports on the back.
 
-![Case preview](images/case_preview.png)
+![The finished streamer playing music](images/photo_finished.jpg)
 
-> **Status:** first test prints are being made. The wiring, the glue-in support and the knob have not been tested yet. Print the small test piece first.
+> **Status:** built and playing music, as the photos show. Printers and boards differ a little, so print the small test piece first.
+
+**Inside, before the hood goes on:** the ESP32 board on the left, the audio board on the right, and the screen and encoder on the front panel.
+
+![Inside the streamer, with the screen on](images/photo_inside.jpg)
+
+**The design:**
+
+![Case preview](images/case_preview.png)
 
 ## Parts
 
